@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: #0e1525;
+  color: #e4e4e7;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1c2333;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d4654;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4d5664;
+}
+
+/* Monaco Editor overrides */
+.monaco-editor {
+  padding-top: 8px;
+}
+
+/* Panel resize handles */
+.resize-handle {
+  background-color: #2b3245;
+  transition: background-color 0.2s;
+}
+
+.resize-handle:hover {
+  background-color: #0079f2;
+}
+
+/* File tree styles */
+.file-tree-item {
+  padding: 4px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.file-tree-item:hover {
+  background-color: #2b3245;
+}
+
+.file-tree-item.active {
+  background-color: #2b3245;
+}
+
+/* Terminal styles */
+.xterm {
+  padding: 8px;
+}
+
+.xterm-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+.xterm-viewport::-webkit-scrollbar-thumb {
+  background: #3d4654;
+  border-radius: 4px;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-replit-accent hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-replit-sidebar hover:bg-replit-hover text-white px-4 py-2 rounded-md border border-replit-border transition-colors;
+}
+
+/* Input styles */
+.input {
+  @apply bg-replit-darker border border-replit-border rounded-md px-3 py-2 text-white focus:outline-none focus:border-replit-accent;
+}
+
+/* Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
